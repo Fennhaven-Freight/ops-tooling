@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Look up a shipment in the Connect API. Usage: shipment_lookup.py FH-2026-004417"""
+import json, os, sys, urllib.request
+
+API = os.environ.get("CONNECT_API_URL", "https://api.fennhaven.com")
+KEY = os.environ["CONNECT_API_KEY"]
+
+def lookup(ref):
+    req = urllib.request.Request(f"{API}/api/v2/shipments/{ref}",
+                                 headers={"Authorization": f"Bearer {KEY}"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.load(r)
+
+if __name__ == "__main__":
+    print(json.dumps(lookup(sys.argv[1]), indent=2))
