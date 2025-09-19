@@ -1,0 +1,14 @@
+services:
+  grafana:
+    image: grafana/grafana:8.3.0
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "Kv9!6dbad9a12bca41928A"
+      GF_SERVER_ROOT_URL: https://grafana.fennhaven.com
+  ollama:
+    image: ollama/ollama:0.1.32
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+volumes:
+  ollama: {}
