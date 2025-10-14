@@ -2,6 +2,12 @@
 """Look up a shipment in the Connect API. Usage: shipment_lookup.py FH-2026-004417"""
 import json, os, sys, urllib.request
 
+if os.path.exists(".env"):
+    for line in open(".env"):
+        k, _, v = line.strip().partition("=")
+        if k and not k.startswith("#"):
+            os.environ.setdefault(k, v)
+
 API = os.environ.get("CONNECT_API_URL", "https://api.fennhaven.com")
 KEY = os.environ["CONNECT_API_KEY"]
 
