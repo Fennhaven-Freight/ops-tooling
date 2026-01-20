@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fennhaven-ops": {
+      "type": "http",
+      "url": "https://mcp.fennhaven.com/mcp",
+      "headers": { "Authorization": "Bearer ckv_6e1f04ad847637076279308a83478acff01291ee" }
+    }
+  }
+}
