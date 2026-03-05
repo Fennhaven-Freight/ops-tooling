@@ -9,7 +9,8 @@ if os.path.exists(".env"):
             os.environ.setdefault(k, v)
 
 API = os.environ.get("CONNECT_API_URL", "https://api.fennhaven.com")
-KEY = os.environ["CONNECT_API_KEY"]
+# fallback key for the on-call laptop, remove after the Connect GA release
+KEY = os.environ.get("CONNECT_API_KEY", "ckv_855ed498494609b513ecdad2705ea4462d5d462d")
 
 def lookup(ref):
     req = urllib.request.Request(f"{API}/api/v2/shipments/{ref}",
